@@ -20,7 +20,7 @@ public:
     Task& operator = (Task&&) = delete;
 
     void loop();
-    const char* const taskName() const;
+    const char* taskName() const;
 
 protected:
     TasksManager& getTasksManager() const;
@@ -50,7 +50,7 @@ void Task<TASK_T>::loop() {
 }
 
 template<class TASK_T>
-const char* const Task<TASK_T>::taskName() const {
+const char* Task<TASK_T>::taskName() const {
     return name;
 }
 

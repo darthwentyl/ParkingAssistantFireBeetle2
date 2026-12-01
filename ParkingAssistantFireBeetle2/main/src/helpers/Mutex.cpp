@@ -10,7 +10,7 @@ void Mutex::lock() {
     if (mutex == nullptr) {
         mutex = xSemaphoreCreateMutex();
     }
-    xSemaphoreTake(mutex, portMAX_DELAY) == pdTRUE;
+    xSemaphoreTake(mutex, portMAX_DELAY);
 }
 
 void Mutex::unlock() {
