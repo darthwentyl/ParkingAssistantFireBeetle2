@@ -20,6 +20,7 @@ file(GLOB SOURCES_UT
     "${TEST_DIR}/tasks/*.cpp"
     "${TEST_DIR}/stub/*.cpp"
     "${TEST_DIR}/stub/lwip/*.cpp"
+    "${TEST_DIR}/stub/freertos/*.cpp"
     "${TEST_DIR}/mocks/*.cpp"
 )
 
@@ -35,7 +36,7 @@ if(CMAKE_BUILD_TYPE STREQUAL coverage)
     target_compile_options(parking_assistant_tests PRIVATE -Wall -Wextra -Wpedantic --coverage)
     target_link_options(parking_assistant_tests PRIVATE --coverage)
 else()
-    target_compile_options(parking_assistant_tests PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(parking_assistant_tests PRIVATE -Wall -Wextra -Wpedantic -g)
 endif()
 
 include_directories(
@@ -43,6 +44,7 @@ include_directories(
         ${INCLUDE_DIR}
         ${TEST_DIR}
         ${TEST_DIR}/stub
+        ${TEST_DIR}/stub/freertos
         ${TEST_DIR}/mocks
 )
 
