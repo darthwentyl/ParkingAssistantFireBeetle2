@@ -1,11 +1,7 @@
-#include <FreeRTOS.h>
+#include <xsemaphore.h>
 #include <SemaphoreHandleStaticMock.h>
 
 using namespace mocks;
-
-void delay([[maybe_unused]] int32_t time) {
-
-}
 
 SemaphoreHandle_t xSemaphoreCreateMutex() {
     return SemaphoreHandleStaticMock::get().xSemaphoreCreateMutex();

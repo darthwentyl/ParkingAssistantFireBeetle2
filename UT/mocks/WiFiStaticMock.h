@@ -17,7 +17,7 @@ public:
     MOCK_METHOD(bool, softAP, (const char*, const char*), ());
 
 private:
-    friend testing::StrictMock<WiFiStaticMock>;
+    friend class testing::StrictMock<WiFiStaticMock>;
     WiFiStaticMock();
 };
 

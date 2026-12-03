@@ -1,7 +1,7 @@
 #pragma once
 
 #include <gmock/gmock.h>
-#include <stub/queue.h>
+#include <freertos/queue.h>
 
 namespace mocks {
 
@@ -20,7 +20,7 @@ public:
     MOCK_METHOD(BaseType_t, xQueueReceive, (QueueHandle_t, void* const, TickType_t), ());
 
 private:
-    friend testing::StrictMock<QueueHandleStaticMock>;
+    friend class testing::StrictMock<QueueHandleStaticMock>;
     QueueHandleStaticMock();
 };
 

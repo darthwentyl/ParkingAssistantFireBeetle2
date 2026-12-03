@@ -21,7 +21,7 @@ public:
     MOCK_METHOD(BaseType_t, xSemaphoreGive, (SemaphoreHandle_t), ());
 
 private:
-    friend testing::StrictMock<SemaphoreHandleStaticMock>;
+    friend class testing::StrictMock<SemaphoreHandleStaticMock>;
     SemaphoreHandleStaticMock();
 };
 

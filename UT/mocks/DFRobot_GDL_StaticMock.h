@@ -23,7 +23,7 @@ public:
     MOCK_METHOD(void, print, (const char*), ());
 
 private:
-    friend testing::StrictMock<DFRobot_GDL_StaticMock>;
+    friend class testing::StrictMock<DFRobot_GDL_StaticMock>;
     DFRobot_GDL_StaticMock() = default;
 };
 
