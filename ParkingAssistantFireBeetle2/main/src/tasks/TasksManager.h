@@ -1,8 +1,8 @@
 #ifndef __TASKS_TASKSMANAGER_H__
 #define __TASKS_TASKSMANAGER_H__
 
-#include <FreeRTOS.h>
-#include <queue.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/queue.h>
 
 #include "src/helpers/Mutex.h"
 

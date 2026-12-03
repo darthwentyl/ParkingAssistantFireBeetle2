@@ -6,12 +6,14 @@
 #include "src/tasks/TasksManager.h"
 #include "src/messages/AnyMessage.h"
 
+#include <iostream>
+
 namespace mw { namespace tasks {
 
 template<class TASK_T>
 class Task {
 public:
-    Task(const char* const name, TasksManager& tasksManager);
+    Task(TasksManager& tasksManager, const char* const name);
     ~Task() = default;
 
     Task(const Task&) = delete;
@@ -25,19 +27,18 @@ public:
 protected:
     TasksManager& getTasksManager() const;
     QueueHandle_t address() const;
-
-private:
     TASK_T& self();
 
+private:
     TasksManager& tasksManager;
     const char* const name;
     QueueHandle_t myAddress;
 };
 
 template<class TASK_T>
-Task<TASK_T>::Task(const char* const name, TasksManager& tasksManager)
-    : name{name}
-    , tasksManager{tasksManager}
+Task<TASK_T>::Task(TasksManager& tasksManager, const char* const name)
+    : tasksManager{tasksManager}
+    , name{name}
     , myAddress{nullptr}
 {}
 

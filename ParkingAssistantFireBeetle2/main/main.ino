@@ -13,8 +13,8 @@ using namespace mw::messages;
 using namespace mw::helpers;
 
 static TasksManager tasksManager;
-static TaskCreator<ScreenTextTask> screenTextTask{SCREEN_TEXT_TASK_NAME, tasksManager};
-static TaskCreator<CameraTask> cameraTask{CAMERA_TASK_NAME, tasksManager};
+static TaskCreator<ScreenTextTask> screenTextTask{tasksManager, SCREEN_TEXT_TASK_NAME};
+static TaskCreator<CameraTask> cameraTask{tasksManager, CAMERA_TASK_NAME};
 
 volatile std::size_t counter = 0;
 

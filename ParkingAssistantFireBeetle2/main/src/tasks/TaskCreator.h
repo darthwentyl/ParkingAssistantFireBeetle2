@@ -9,7 +9,7 @@ namespace mw { namespace tasks {
 template<class TASK_T>
 class TaskCreator {
 public:
-    TaskCreator(const char* const name, TasksManager& tasksManager);
+    TaskCreator(TasksManager& tasksManager, const char* const name);
     ~TaskCreator() = default;
 
     TaskCreator(const TaskCreator&) = delete;
@@ -29,8 +29,8 @@ private:
 };
 
 template<class TASK_T>
-TaskCreator<TASK_T>::TaskCreator(const char* const name, TasksManager& tasksManager)
-    : task{name, tasksManager}
+TaskCreator<TASK_T>::TaskCreator(TasksManager& tasksManager, const char* const name)
+    : task{tasksManager, name}
 {}
 
 template<class TASK_T>
@@ -43,7 +43,7 @@ bool TaskCreator<TASK_T>::create(
         TaskCreator<TASK_T>::run,
         task.taskName(),
         uxStackDepth,
-        this,
+        &task,
         uxPriority,
         pxCreatedTask) == pdPASS;
 }
@@ -52,7 +52,6 @@ template<class TASK_T>
 void TaskCreator<TASK_T>::run(void* arg) {
     auto* task = static_cast<Task<TASK_T>*>(arg);
     task->loop();
-    vTaskDelete(nullptr);
 }
 
 } } // mw::tasks
