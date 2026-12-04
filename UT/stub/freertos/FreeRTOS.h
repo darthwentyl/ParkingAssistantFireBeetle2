@@ -6,4 +6,4 @@
 
 #define pdMS_TO_TICKS(xTimeInMs) xTimeInMs
 
-void delay([[maybe_unused]] int32_t time);
+void delay(uint64_t time);

@@ -1,6 +1,9 @@
 #include <FreeRTOS.h>
 
-void delay([[maybe_unused]] int32_t time) {
+#include <chrono>
+#include <thread>
 
+void delay(uint64_t time) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(time));
 }
 

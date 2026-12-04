@@ -18,6 +18,7 @@ file(GLOB SOURCES
 )
 file(GLOB SOURCES_UT
     "${TEST_DIR}/tasks/*.cpp"
+    "${TEST_DIR}/helpers/*.cpp"
     "${TEST_DIR}/stub/*.cpp"
     "${TEST_DIR}/stub/lwip/*.cpp"
     "${TEST_DIR}/stub/freertos/*.cpp"

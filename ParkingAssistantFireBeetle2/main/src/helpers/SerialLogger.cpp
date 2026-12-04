@@ -19,7 +19,11 @@ SerialLogger::SerialLogger()
 void SerialLogger::begin() {
     MutexGuard guard{mutex};
     Serial.begin(115200);
-    Serial.println("Serial configured");
+    const uint64_t start = millis();
+    while(!Serial && millis() - start < 2000) {
+        delay(10);
+    }
+    Serial.println("Serial connected");
 }
 
 void SerialLogger::printf(const char* format, ...) {
