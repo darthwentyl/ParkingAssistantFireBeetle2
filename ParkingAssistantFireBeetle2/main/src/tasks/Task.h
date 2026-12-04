@@ -13,7 +13,7 @@ namespace mw { namespace tasks {
 template<class TASK_T>
 class Task {
 public:
-    Task(TasksManager& tasksManager, const char* const name);
+    Task(TasksManager& tasksManager, ETaskId taskId);
     ~Task() = default;
 
     Task(const Task&) = delete;
@@ -31,28 +31,28 @@ protected:
 
 private:
     TasksManager& tasksManager;
-    const char* const name;
+    ETaskId taskId;
     QueueHandle_t myAddress;
 };
 
 template<class TASK_T>
-Task<TASK_T>::Task(TasksManager& tasksManager, const char* const name)
+Task<TASK_T>::Task(TasksManager& tasksManager, ETaskId taskId)
     : tasksManager{tasksManager}
-    , name{name}
+    , taskId{taskId}
     , myAddress{nullptr}
 {}
 
 template<class TASK_T>
 void Task<TASK_T>::loop() {
     myAddress = xQueueCreate(5, sizeof(messages::AnyMessage));
-    tasksManager.registerAddress(name, myAddress);
+    tasksManager.registerAddress(taskId, myAddress);
     self().loop();
     vTaskDelete(nullptr);
 }
 
 template<class TASK_T>
 const char* Task<TASK_T>::taskName() const {
-    return name;
+    return tasksManager.getTaskName(taskId);
 }
 
 template<class TASK_T>

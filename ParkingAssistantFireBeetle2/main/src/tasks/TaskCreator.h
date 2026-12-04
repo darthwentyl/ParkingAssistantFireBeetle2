@@ -9,7 +9,7 @@ namespace mw { namespace tasks {
 template<class TASK_T>
 class TaskCreator {
 public:
-    TaskCreator(TasksManager& tasksManager, const char* const name);
+    TaskCreator(TasksManager& tasksManager, ETaskId taskId);
     ~TaskCreator() = default;
 
     TaskCreator(const TaskCreator&) = delete;
@@ -29,8 +29,8 @@ private:
 };
 
 template<class TASK_T>
-TaskCreator<TASK_T>::TaskCreator(TasksManager& tasksManager, const char* const name)
-    : task{tasksManager, name}
+TaskCreator<TASK_T>::TaskCreator(TasksManager& tasksManager, ETaskId taskId)
+    : task{tasksManager, taskId}
 {}
 
 template<class TASK_T>

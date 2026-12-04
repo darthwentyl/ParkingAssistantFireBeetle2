@@ -14,8 +14,6 @@ using namespace testing;
 using namespace mocks;
 using namespace mw::tasks;
 
-static constexpr char TEST_TASK_NAME[] = "TestTask";
-
 class TaskCreator_tests : public Test {
 protected:
     ~TaskCreator_tests() = default;
@@ -75,7 +73,7 @@ protected:
 
 TEST_F(TaskCreator_tests, create) {
     TasksManager manager;
-    TaskCreator<TestTask> testTask{manager, TEST_TASK_NAME};
+    TaskCreator<TestTask> testTask{manager, ETaskId::CAMERA};
 
     auto& xTaskMock = TaskHandleStaticMock::get();
     auto& testMock = TestTask::TestTaskMock::get();

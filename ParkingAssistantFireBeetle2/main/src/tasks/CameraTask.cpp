@@ -61,7 +61,7 @@ void CameraTask::sendStatusToScreen(const char* text, const uint16_t color) {
     msg.screenText.line = 0;
     msg.screenText.setText(text);
 
-    const QueueHandle_t screenAddr = getTasksManager().getAddress(SCREEN_TEXT_TASK_NAME);
+    const QueueHandle_t screenAddr = getTasksManager().getAddress(ETaskId::SCREEN_TEXT);
     if (screenAddr != nullptr) {
         xQueueSend(
             screenAddr,
