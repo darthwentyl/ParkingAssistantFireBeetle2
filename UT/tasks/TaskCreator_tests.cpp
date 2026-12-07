@@ -48,6 +48,7 @@ protected:
                 return instance;
             }
             MOCK_METHOD(void, loop, (), ());
+            MOCK_METHOD(void, check_address, (QueueHandle_t), ());
 
         private:
             friend class StrictMock<TestTaskMock>;
@@ -62,7 +63,10 @@ protected:
         TestTask& operator = (TestTask&&) = delete;
 
         void loop() {
+            TestTaskMock::get().check_address(address());
+            TestTaskMock::get().check_address(getTasksManager().getAddress(ETaskId::CAMERA));
             TestTaskMock::get().loop();
+
         }
     };
 
@@ -91,6 +95,7 @@ TEST_F(TaskCreator_tests, create) {
         ))
     );
     EXPECT_CALL(xTaskMock, vTaskDelete(_)).Times(1);
+    EXPECT_CALL(testMock, check_address(Eq(queueHandle))).Times(2);
     EXPECT_CALL(testMock, loop()).Times(1);
 
     testTask.create(uxStackDepth, uxPriority, pxCreatedTask);
