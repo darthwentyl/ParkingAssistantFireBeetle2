@@ -72,11 +72,11 @@ bool TcpSocket::sendTo(const uint8_t* data, std::size_t len) {
 }
 
 void TcpSocket::closeConn() {
-    if (clientSocketFd != 0) {
+    if (clientSocketFd >= 0) {
         close(clientSocketFd);
         clientSocketFd = -1;
     }
-    if (socketFd != 0) {
+    if (socketFd >= 0) {
         close(socketFd);
         socketFd = -1;
     }
