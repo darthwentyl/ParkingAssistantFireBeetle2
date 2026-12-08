@@ -21,6 +21,10 @@ public:
     void releaseFrame();
 
 private:
+    bool initAxp();
+    bool initCamera();
+    bool initSensor();
+
     camera_fb_t* frame;
     DFRobot_AXP313A axp;
 };
