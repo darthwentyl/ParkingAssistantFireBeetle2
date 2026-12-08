@@ -23,6 +23,7 @@ file(GLOB SOURCES_UT
     "${TEST_DIR}/stub/lwip/*.cpp"
     "${TEST_DIR}/stub/freertos/*.cpp"
     "${TEST_DIR}/mocks/*.cpp"
+    "${TEST_DIR}/components/*.cpp"
 )
 
 message(STATUS "SOURCE_DIR: ${SOURCE_DIR}")
