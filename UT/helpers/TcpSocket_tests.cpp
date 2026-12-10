@@ -1,7 +1,7 @@
-#include <gtest/gtest.h>
 #include <src/helpers/TcpSocket.h>
 #include <StdLibStaticMock.h>
 #include <SemaphoreHandleStaticMock.h>
+#include <DefaultTestSetUp.h>
 
 namespace {
 
@@ -12,19 +12,17 @@ using namespace mocks;
 constexpr int32_t SUCCESS = 0;
 constexpr int32_t FAILURE = -1;
 
-class TcpSocket_tests : public Test {
+class TcpSocket_tests : public DefaultTestSetUp {
+public:
+    ~TcpSocket_tests() = default;
+
 protected:
     void SetUp() override {
-        auto& semaphore = SemaphoreHandleStaticMock::get();
-        EXPECT_CALL(semaphore, xSemaphoreCreateMutex()).WillRepeatedly(Return(semHandle));
-        EXPECT_CALL(semaphore, xSemaphoreTake(_, _)).WillRepeatedly(Return(pdPASS));
-        EXPECT_CALL(semaphore, xSemaphoreGive(_)).WillRepeatedly(Return(pdPASS));
+        DefaultTestSetUp::SetUp();
 
         auto& stdLib = StdLibStaticMock::get();
         EXPECT_CALL(stdLib, close(_)).Times(AnyNumber());
     }
-
-    SemaphoreHandle_t semHandle;
 };
 
 TEST_F(TcpSocket_tests, openConn_success) {

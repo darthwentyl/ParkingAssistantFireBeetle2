@@ -9,7 +9,7 @@ using namespace mocks;
 using namespace mw::helpers;
 
 class Mutex_tests : public Test {
-protected:
+public:
     ~Mutex_tests() = default;
 };
 

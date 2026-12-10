@@ -9,7 +9,8 @@ using namespace mw::components;
 using namespace mocks;
 
 class ScreenText_tests : public Test {
-protected:
+public:
+    ~ScreenText_tests() = default;
 };
 
 TEST_F(ScreenText_tests, display) {

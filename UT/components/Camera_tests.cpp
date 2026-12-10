@@ -1,8 +1,8 @@
-#include <gtest/gtest.h>
 #include <src/components/Camera.h>
 #include <DFRobot_AXP313A_StaticMock.h>
 #include <SemaphoreHandleStaticMock.h>
 #include <EspCameraStaticMock.h>
+#include <DefaultTestSetUp.h>
 
 namespace {
 
@@ -13,16 +13,9 @@ using namespace mocks;
 constexpr int32_t CAM_OK = 0;
 constexpr int32_t CAM_NOK = -1;
 
-class Camera_tests : public Test {
-protected:
-    void SetUp() override {
-        auto& semaphore = SemaphoreHandleStaticMock::get();
-        EXPECT_CALL(semaphore, xSemaphoreCreateMutex()).WillRepeatedly(Return(semHandle));
-        EXPECT_CALL(semaphore, xSemaphoreTake(_, _)).WillRepeatedly(Return(pdPASS));
-        EXPECT_CALL(semaphore, xSemaphoreGive(_)).WillRepeatedly(Return(pdPASS));
-    }
-
-    SemaphoreHandle_t semHandle;
+class Camera_tests : public DefaultTestSetUp {
+public:
+    ~Camera_tests() = default;
 };
 
 TEST_F(Camera_tests, init_success) {

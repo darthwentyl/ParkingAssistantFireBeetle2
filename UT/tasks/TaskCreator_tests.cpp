@@ -25,7 +25,7 @@ protected:
 
     void SetUp() override {
         auto& semaphore = SemaphoreHandleStaticMock::get();
-        EXPECT_CALL(semaphore, xSemaphoreCreateMutex()).WillRepeatedly(Return(semHandle));
+        EXPECT_CALL(semaphore, xSemaphoreCreateMutex()).WillRepeatedly(Return(&semHandle));
         EXPECT_CALL(semaphore, xSemaphoreTake(_, _)).WillRepeatedly(Return(pdPASS));
         EXPECT_CALL(semaphore, xSemaphoreGive(_)).WillRepeatedly(Return(pdPASS));
 

@@ -1,8 +1,7 @@
-#include <gtest/gtest.h>
-
 #include <src/helpers/SerialLogger.h>
 #include <SerialStaticMock.h>
 #include <SemaphoreHandleStaticMock.h>
+#include <DefaultTestSetUp.h>
 
 namespace {
 
@@ -10,16 +9,9 @@ using namespace testing;
 using namespace mocks;
 using namespace mw::helpers;
 
-class SerialLogger_tests : public Test {
-protected:
-    void SetUp() override {
-        auto& semaphore = SemaphoreHandleStaticMock::get();
-        EXPECT_CALL(semaphore, xSemaphoreCreateMutex()).WillRepeatedly(Return(semHandle));
-        EXPECT_CALL(semaphore, xSemaphoreTake(_, _)).WillRepeatedly(Return(pdPASS));
-        EXPECT_CALL(semaphore, xSemaphoreGive(_)).WillRepeatedly(Return(pdPASS));
-    }
-
-    SemaphoreHandle_t semHandle;
+class SerialLogger_tests : public DefaultTestSetUp {
+public:
+    ~SerialLogger_tests() = default;
 };
 
 TEST_F(SerialLogger_tests, begin_success_first) {

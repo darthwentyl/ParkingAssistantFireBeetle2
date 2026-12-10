@@ -8,6 +8,7 @@ public:
     StdLibStaticMock& operator = (const StdLibStaticMock&) = delete;
     StdLibStaticMock(StdLibStaticMock&&) = delete;
     StdLibStaticMock& operator = (StdLibStaticMock&&) = delete;
+    ~StdLibStaticMock() = default;
 
     static testing::StrictMock<StdLibStaticMock>& get();
 

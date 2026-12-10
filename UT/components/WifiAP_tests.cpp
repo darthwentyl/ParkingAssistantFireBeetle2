@@ -1,8 +1,8 @@
-#include <gtest/gtest.h>
 #include <src/components/WifiAP.h>
 #include <WiFiStaticMock.h>
 #include <SemaphoreHandleStaticMock.h>
 #include <StdLibStaticMock.h>
+#include <DefaultTestSetUp.h>
 
 namespace {
 
@@ -13,19 +13,16 @@ using namespace mocks;
 constexpr int32_t SUCCESS = 0;
 constexpr int32_t FAILURE = -1;
 
-class WifiAP_tests : public Test {
+class WifiAP_tests : public DefaultTestSetUp {
+public:
+    ~WifiAP_tests() = default;
+
 protected:
     void SetUp() override {
-        auto& semaphore = SemaphoreHandleStaticMock::get();
-        EXPECT_CALL(semaphore, xSemaphoreCreateMutex()).WillRepeatedly(Return(semHandle));
-        EXPECT_CALL(semaphore, xSemaphoreTake(_, _)).WillRepeatedly(Return(pdPASS));
-        EXPECT_CALL(semaphore, xSemaphoreGive(_)).WillRepeatedly(Return(pdPASS));
-
+        DefaultTestSetUp::SetUp();
         auto& stdLib = StdLibStaticMock::get();
         EXPECT_CALL(stdLib, close(_)).Times(AnyNumber());
     }
-
-    SemaphoreHandle_t semHandle;
 };
 
 TEST_F(WifiAP_tests, open_success) {

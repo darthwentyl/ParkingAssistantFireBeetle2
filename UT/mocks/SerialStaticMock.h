@@ -8,6 +8,7 @@ public:
     SerialStaticMock& operator = (const SerialStaticMock&) = delete;
     SerialStaticMock(SerialStaticMock&&) = delete;
     SerialStaticMock& operator = (SerialStaticMock&&) = delete;
+    ~SerialStaticMock() = default;
 
     static testing::NiceMock<SerialStaticMock>& get();
 

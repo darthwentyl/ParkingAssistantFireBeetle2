@@ -11,6 +11,7 @@ public:
     EspCameraStaticMock& operator = (const EspCameraStaticMock&) = delete;
     EspCameraStaticMock(EspCameraStaticMock&&) = delete;
     EspCameraStaticMock& operator = (EspCameraStaticMock&&) = delete;
+    ~EspCameraStaticMock() = default;
 
     static testing::StrictMock<EspCameraStaticMock>& get();
 
