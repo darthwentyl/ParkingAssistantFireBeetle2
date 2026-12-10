@@ -1,5 +1,5 @@
-#ifndef __TASKS_SCREENTEXTTASK_H__
-#define __TASKS_SCREENTEXTTASK_H__
+#ifndef __TASKS_SCREEN_SCREENTEXTTASK_H__
+#define __TASKS_SCREEN_SCREENTEXTTASK_H__
 
 #include "src/tasks/Task.h"
 
@@ -19,4 +19,4 @@ public:
 
 } } // mw::tasks
 
-#endif // __TASKS_SCREENTEXTTASK_H__
+#endif // __TASKS_SCREEN_SCREENTEXTTASK_H__

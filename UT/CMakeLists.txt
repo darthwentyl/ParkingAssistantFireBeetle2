@@ -15,9 +15,11 @@ file(GLOB SOURCES
     ${SOURCE_DIR}/helpers/*.cpp
     ${SOURCE_DIR}/messages/*.cpp
     ${SOURCE_DIR}/tasks/*.cpp
+    ${SOURCE_DIR}/tasks/screen/*.cpp
 )
 file(GLOB SOURCES_UT
     "${TEST_DIR}/tasks/*.cpp"
+    "${TEST_DIR}/tasks/screen/*.cpp"
     "${TEST_DIR}/helpers/*.cpp"
     "${TEST_DIR}/stub/*.cpp"
     "${TEST_DIR}/stub/lwip/*.cpp"
